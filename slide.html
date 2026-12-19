@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9fd9f0" />
+  <title>♡ my phone ♡</title>
+  <link rel="preload" href="vendor/fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="phone.css" />
+</head>
+<body class="ph-page editing" data-phone="slide">
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="top-bar">
+    <nav class="ver-nav" aria-label="버전"><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/index.html">📄 페이지</a><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/mp3.html">💿 MP3</a><a class="btn" href="backco.html">💗 백코폰</a><a class="btn on" aria-current="page" href="slide.html">📱 슬라이드폰</a></nav>
+    <button class="btn" id="colorBtn" type="button">🎨 색</button>
+    <button class="btn" id="addMeBtn" type="button">＋ 내 말</button>
+    <button class="btn" id="addYouBtn" type="button">＋ 상대 말</button>
+    <button class="btn" id="pngBtn" type="button">📷 PNG</button>
+    <span class="bar-hint">글자는 클릭해서 수정 · 사진은 휠/드래그/두 손가락으로 확대·이동</span>
+  </div>
+
+  <div class="ph-wrap" id="phWrap">
+    <div class="ph-stage" id="capture">
+      <!-- 슬라이드폰 -->
+      <div class="sl">
+        <div class="sl-top">
+          <span class="sl-speaker" aria-hidden="true"></span>
+          <div class="sl-cap" data-key="cap" contenteditable="true" spellcheck="false">Digital Camera</div>
+          <div class="sl-bezel">
+            <span class="sl-deco l" aria-hidden="true"><i>✦</i><i class="p">♥</i><i>✧</i><i class="y">✦</i><i class="p">♥</i><i>✧</i><i class="p">♥</i></span>
+            <span class="sl-deco r" aria-hidden="true"><i class="p">♥</i><i>✧</i><i class="y">✦</i><i class="p">♥</i><i>✦</i><i class="y">✧</i><i class="p">♥</i></span>
+            <div class="sl-lcd lcd-dots">
+              <div class="lcd-icons"><span data-key="icTop" contenteditable="true" spellcheck="false">◙ ✉ ☏ ♫</span><span class="tm" data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="sl-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
+              <div class="lcd-icons"><span data-key="icBottom" contenteditable="true" spellcheck="false">ID ◷ ▦ ✎ ♣</span></div>
+            </div>
+          </div>
+          <div class="sl-brand" data-key="brand" contenteditable="true" spellcheck="false">Lovely Phone</div>
+          <div class="sl-keys">
+            <span class="rk" data-key="k1" contenteditable="true" spellcheck="false">✉</span>
+            <div class="dpad"><i class="u">▲</i><i class="d">▼</i><i class="l">◀</i><i class="r">▶</i><span class="ok" data-key="ok" contenteditable="true" spellcheck="false">OK!</span></div>
+            <span class="rk" data-key="k2" contenteditable="true" spellcheck="false">♫</span>
+            <span class="rk" data-key="k3" contenteditable="true" spellcheck="false">☺</span>
+            <span class="rk" data-key="k4" contenteditable="true" spellcheck="false">✿</span>
+            <span class="wk" data-key="k5" contenteditable="true" spellcheck="false">문자</span>
+            <span class="wk" data-key="k6" contenteditable="true" spellcheck="false">삭제/취소</span>
+            <span class="wk" data-key="k7" contenteditable="true" spellcheck="false">모드</span>
+          </div>
+        </div>
+        <div class="sl-bottom"><div class="keypad" id="keypad"></div></div>
+      </div>
+
+      <!-- 메신저 창 -->
+      <section class="window msg-win">
+        <div class="titlebar">
+          <span class="title-icon">✉</span>
+          <span class="title-text" data-key="msgTitle" contenteditable="true" spellcheck="false">☆너☆ 님과 대화 - 메신저</span>
+          <div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">×</span></div>
+        </div>
+        <div class="menubar"><span data-key="mm1" contenteditable="true" spellcheck="false">파일(<u>F</u>)</span><span data-key="mm2" contenteditable="true" spellcheck="false">편집(<u>E</u>)</span><span data-key="mm3" contenteditable="true" spellcheck="false">대화(<u>C</u>)</span><span data-key="mm4" contenteditable="true" spellcheck="false">도움말(<u>H</u>)</span></div>
+        <div class="msg-body">
+          <div class="msg-main">
+            <div class="field msg-to" data-key="msgTo" contenteditable="true" spellcheck="false">대화 상대 : ☆너☆ &lt;friend@dream.page&gt;</div>
+            <div class="field msg-log" id="chatLog"></div>
+            <div class="msg-tools" aria-hidden="true"><span>가</span><span>☺</span><span>♪</span><span>✉</span><span>✿</span><span>⋯</span></div>
+            <div class="msg-input">
+              <div class="field msg-draft" data-key="draft" contenteditable="true" spellcheck="false">말 걸어 주세요 ♡</div>
+              <span class="btn msg-send" data-key="send" contenteditable="true" spellcheck="false">보내기</span>
+            </div>
+          </div>
+          <div class="msg-side">
+            <figure class="buddy"><div class="buddy-pic zf empty-pattern" data-img="you" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>♡ 상대</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div><figcaption data-key="youCap" contenteditable="true" spellcheck="false">☆너☆</figcaption></figure>
+            <figure class="buddy"><div class="buddy-pic zf empty-pattern" data-img="me" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>♡ 나</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div><figcaption data-key="meCap" contenteditable="true" spellcheck="false">★나★</figcaption></figure>
+          </div>
+        </div>
+        <div class="statusbar"><span class="sb-cell grow"><span class="sb-icon">✦</span> <span data-key="msgStatus" contenteditable="true" spellcheck="false">마지막 메시지 받은 시각 : 오후 12:34</span></span><span class="sb-cell" data-key="msgOnline" contenteditable="true" spellcheck="false">● 온라인</span></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 색 설정 창 (모든 버전이 같은 색을 함께 써요) -->
+  <section class="window float-win color-win" id="colorWin" hidden>
+    <div class="titlebar">
+      <span class="title-icon">🎨</span>
+      <span class="title-text">색 설정</span>
+      <div class="title-btns"><button class="tbtn" type="button" data-close>×</button></div>
+    </div>
+    <div class="cw-body">
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" data-tab="image">기본</button>
+        <button class="tab" type="button" data-tab="gradient">그라데이션</button>
+      </div>
+      <div class="tab-panel">
+        <p class="cw-desc" id="cwDesc"></p>
+        <div class="swatches" id="swatches"></div>
+        <fieldset class="custom" id="cwCustom">
+          <legend>직접 고르기</legend>
+          <label>색 1 <input type="color" id="pickA" /></label>
+          <label>색 2 <input type="color" id="pickB" /></label>
+          <span class="cw-preview" id="cwPreview"></span>
+        </fieldset>
+        <fieldset class="pattern-pick">
+          <legend>사진이 없을 때 무늬</legend>
+          <label><input type="radio" name="pattern" value="grid" /> <span class="pat-sample empty-pattern grid"></span> 격자</label>
+          <label><input type="radio" name="pattern" value="dots" /> <span class="pat-sample empty-pattern dots"></span> 땡땡이</label>
+        </fieldset>
+        <fieldset class="pattern-pick shape-pick">
+          <legend>배경 무늬</legend>
+          <label><input type="radio" name="bgshape" value="heart" /> <span class="shape-sample">♥</span> 하트</label>
+          <label><input type="radio" name="bgshape" value="star" /> <span class="shape-sample">★</span> 별</label>
+        </fieldset>
+      </div>
+      <div class="cw-btns">
+        <button class="btn" type="button" id="cwOk">확인</button>
+        <button class="btn" type="button" id="cwCancel">취소</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PNG 저장 결과 창 -->
+  <section class="window float-win export-win" id="exportWin" hidden>
+    <div class="titlebar">
+      <span class="title-icon">📷</span>
+      <span class="title-text">PNG로 저장</span>
+      <div class="title-btns"><button class="tbtn" type="button" data-close>×</button></div>
+    </div>
+    <div class="ew-body">
+      <div class="field ew-preview"><img id="exportImg" alt="저장된 이미지 미리보기" /></div>
+      <p class="ew-hint">다운로드가 안 되면 이미지를 길게 눌러(우클릭) 저장하세요.</p>
+      <div class="cw-btns">
+        <a class="btn" id="exportDl" download="maintweet_slide.png">⬇ 다운로드</a>
+        <button class="btn" type="button" data-close>닫기</button>
+      </div>
+    </div>
+  </section>
+
+  <template id="chatTpl">
+    <div class="msg">
+      <div class="msg-who"><span class="who-name" spellcheck="false"></span> <span class="who-say" spellcheck="false"></span></div>
+      <div class="msg-t" data-f="t" spellcheck="false"></div>
+      <span class="item-ctrl row-ctrl msg-ctrl"><button type="button" data-act="prev" title="위로">▲</button><button type="button" data-act="next" title="아래로">▼</button><button type="button" data-act="swap" title="말한 사람 바꾸기">⇄</button><button type="button" data-act="del" title="삭제">✕</button></span>
+    </div>
+  </template>
+
+  <input type="file" id="imgInput" accept="image/*" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/html-to-image.js"></script>
+  <script src="shared.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>

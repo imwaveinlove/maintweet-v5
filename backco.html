@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9fd9f0" />
+  <title>♡ my phone ♡</title>
+  <link rel="preload" href="vendor/fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="phone.css" />
+</head>
+<body class="ph-page editing" data-phone="backco">
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="top-bar">
+    <nav class="ver-nav" aria-label="버전"><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/index.html">📄 페이지</a><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/mp3.html">💿 MP3</a><a class="btn on" aria-current="page" href="backco.html">💗 백코폰</a><a class="btn" href="slide.html">📱 슬라이드폰</a></nav>
+    <button class="btn" id="colorBtn" type="button">🎨 색</button>
+    <button class="btn" id="qaAddBtn" type="button">＋ 문답 <small>(최대 10개)</small></button>
+    <button class="btn" id="pngBtn" type="button">📷 PNG</button>
+    <span class="bar-hint">글자는 클릭해서 수정 · 사진은 휠/드래그/두 손가락으로 확대·이동</span>
+  </div>
+
+  <div class="ph-wrap" id="phWrap">
+    <div class="ph-stage" id="capture">
+      <!-- 백코폰 -->
+      <div class="bk">
+        <span class="bk-wing" aria-hidden="true"></span>
+        <span class="bk-side" aria-hidden="true"></span>
+        <div class="bk-face">
+          <div class="bk-panel">
+            <div class="bk-brand" data-key="brand" contenteditable="true" spellcheck="false">⊹ Lovely ⊹</div>
+            <div class="bk-lcd lcd-dots">
+              <div class="lcd-bar"><span class="ant" data-key="ant" contenteditable="true" spellcheck="false">▂▄▆ ♡</span><span data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="bk-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
+              <div class="bk-name" data-key="name" contenteditable="true" spellcheck="false">닉네임 ☆彡</div>
+              <div class="bk-id" data-key="handle" contenteditable="true" spellcheck="false">@your_id</div>
+              <div class="bk-msg" data-key="msg" contenteditable="true" spellcheck="false">♡ 오늘의 기분 : 맑음 ☀︎</div>
+            </div>
+          </div>
+          <svg class="bk-heart" viewBox="-1.25 -1.2 2.5 2.25" aria-hidden="true">
+            <defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cfd3da"/><stop offset="0.55" stop-color="#9aa0aa"/><stop offset="1" stop-color="#e9ebef"/></linearGradient></defs>
+            <path d="M0 0.78C-0.14 0.64-1 0.2-1-0.3C-1-0.72-0.64-0.96-0.31-0.93C-0.13-0.91-0.04-0.8 0-0.66C0.04-0.8 0.13-0.91 0.31-0.93C0.64-0.96 1-0.72 1-0.3C1 0.2 0.14 0.64 0 0.78Z" transform="scale(1.2)" style="fill: var(--a)"/>
+            <path d="M0 0.78C-0.14 0.64-1 0.2-1-0.3C-1-0.72-0.64-0.96-0.31-0.93C-0.13-0.91-0.04-0.8 0-0.66C0.04-0.8 0.13-0.91 0.31-0.93C0.64-0.96 1-0.72 1-0.3C1 0.2 0.14 0.64 0 0.78Z" transform="scale(1.2)" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.04"/>
+            <path d="M0 0.78C-0.14 0.64-1 0.2-1-0.3C-1-0.72-0.64-0.96-0.31-0.93C-0.13-0.91-0.04-0.8 0-0.66C0.04-0.8 0.13-0.91 0.31-0.93C0.64-0.96 1-0.72 1-0.3C1 0.2 0.14 0.64 0 0.78Z" transform="translate(0 0.02) scale(0.78)" fill="url(#silver)" stroke="rgba(0,0,0,0.18)" stroke-width="0.03"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 문답 창 -->
+      <section class="window qa-win">
+        <div class="titlebar">
+          <span class="title-icon">♡</span>
+          <span class="title-text" data-key="qaTitle" contenteditable="true" spellcheck="false">자기소개 문답.txt</span>
+          <div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">×</span></div>
+        </div>
+        <div class="qa-body">
+          <div class="qa-head" data-key="qaHead" contenteditable="true" spellcheck="false">♡ 나를 소개하는 문답 ♡</div>
+          <ol class="qa-list" id="qaList"></ol>
+        </div>
+        <div class="statusbar"><span class="sb-cell grow"><span class="sb-icon">✦</span> <span data-key="qaStatus" contenteditable="true" spellcheck="false">답장은 멘션으로 ♡</span></span><span class="sb-cell" data-key="qaSince" contenteditable="true" spellcheck="false">since 2026</span></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 색 설정 창 (모든 버전이 같은 색을 함께 써요) -->
+  <section class="window float-win color-win" id="colorWin" hidden>
+    <div class="titlebar">
+      <span class="title-icon">🎨</span>
+      <span class="title-text">색 설정</span>
+      <div class="title-btns"><button class="tbtn" type="button" data-close>×</button></div>
+    </div>
+    <div class="cw-body">
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" data-tab="image">기본</button>
+        <button class="tab" type="button" data-tab="gradient">그라데이션</button>
+      </div>
+      <div class="tab-panel">
+        <p class="cw-desc" id="cwDesc"></p>
+        <div class="swatches" id="swatches"></div>
+        <fieldset class="custom" id="cwCustom">
+          <legend>직접 고르기</legend>
+          <label>색 1 <input type="color" id="pickA" /></label>
+          <label>색 2 <input type="color" id="pickB" /></label>
+          <span class="cw-preview" id="cwPreview"></span>
+        </fieldset>
+        <fieldset class="pattern-pick">
+          <legend>사진이 없을 때 무늬</legend>
+          <label><input type="radio" name="pattern" value="grid" /> <span class="pat-sample empty-pattern grid"></span> 격자</label>
+          <label><input type="radio" name="pattern" value="dots" /> <span class="pat-sample empty-pattern dots"></span> 땡땡이</label>
+        </fieldset>
+        <fieldset class="pattern-pick shape-pick">
+          <legend>배경 무늬</legend>
+          <label><input type="radio" name="bgshape" value="heart" /> <span class="shape-sample">♥</span> 하트</label>
+          <label><input type="radio" name="bgshape" value="star" /> <span class="shape-sample">★</span> 별</label>
+        </fieldset>
+      </div>
+      <div class="cw-btns">
+        <button class="btn" type="button" id="cwOk">확인</button>
+        <button class="btn" type="button" id="cwCancel">취소</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PNG 저장 결과 창 -->
+  <section class="window float-win export-win" id="exportWin" hidden>
+    <div class="titlebar">
+      <span class="title-icon">📷</span>
+      <span class="title-text">PNG로 저장</span>
+      <div class="title-btns"><button class="tbtn" type="button" data-close>×</button></div>
+    </div>
+    <div class="ew-body">
+      <div class="field ew-preview"><img id="exportImg" alt="저장된 이미지 미리보기" /></div>
+      <p class="ew-hint">다운로드가 안 되면 이미지를 길게 눌러(우클릭) 저장하세요.</p>
+      <div class="cw-btns">
+        <a class="btn" id="exportDl" download="maintweet_backco.png">⬇ 다운로드</a>
+        <button class="btn" type="button" data-close>닫기</button>
+      </div>
+    </div>
+  </section>
+
+  <template id="qaTpl">
+    <li class="qa-row">
+      <div class="qa-q"><b>Q.</b><span data-f="q" spellcheck="false"></span></div>
+      <div class="qa-a"><b>A.</b><span data-f="a" spellcheck="false"></span></div>
+      <span class="item-ctrl row-ctrl"><button type="button" data-act="prev" title="위로">▲</button><button type="button" data-act="next" title="아래로">▼</button><button type="button" data-act="del" title="삭제">✕</button></span>
+    </li>
+  </template>
+
+  <input type="file" id="imgInput" accept="image/*" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/html-to-image.js"></script>
+  <script src="shared.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>
