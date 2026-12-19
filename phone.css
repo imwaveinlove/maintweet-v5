@@ -1,6 +1,7 @@
-/* 폰 버전 (백코폰 · 슬라이드폰) — 왼쪽 폰 + 오른쪽 자기소개 칸 (문답 / 메신저)
+/* 폰 버전 (백코폰 · 슬라이드폰)
    배경·색은 maintweet-v4(페이지 · MP3)와 같이 써요
-   테마: 2010년 여름 — 펄 화이트 몸체 + 색 1이 비치는 젤리 케이스, 한여름 하늘 액정, 디카 날짜 도장 */
+   테마: 2010년 여름 — 펄 화이트 몸체 + 색 1이 비치는 젤리 케이스, 디카 날짜 도장
+   배치: 왼쪽 갤러리(페어 그림) · 가운데 폰 · 오른쪽 메신저 대화 */
 
 .ph-page { padding: 0; min-height: 100vh; overflow-x: hidden; }
 
@@ -11,11 +12,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 52px;
+  gap: 18px;
   width: 960px;
   min-height: 720px;
   margin: 0 auto;
-  padding: 24px 40px;
+  padding: 24px 20px;
   transform-origin: 0 0;
 }
 .ph-stage.exporting { overflow: hidden; background: var(--bg-image) center / cover no-repeat, var(--a); }
@@ -100,14 +101,12 @@ body.editing .item-ctrl { display: flex; }
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.18), 0 1px 0 #fff;
 }
 
-/* 액정: 한여름 하늘 (위 진하게 → 아래 흰빛) + 오른쪽 위 햇빛 + 은은한 도트 */
-.sky-lcd {
+/* 액정: 색 1을 아주 연하게 깐 단색 + 은은한 도트 */
+.lcd {
   position: relative;
   overflow: hidden;
   color: var(--lcd-ink);
-  background:
-    radial-gradient(circle at 88% 6%, rgba(255, 252, 228, 0.95) 0 10px, rgba(255, 246, 200, 0.55) 18px, rgba(255, 246, 200, 0) 52px),
-    linear-gradient(180deg, color-mix(in oklch, var(--a), #fff 22%) 0%, color-mix(in oklch, var(--a), #fff 66%) 48%, #ffffff 100%);
+  background: color-mix(in oklch, var(--a), #fff 74%);
 }
 .lcd-dots::after {
   content: "";
@@ -120,7 +119,7 @@ body.editing .item-ctrl { display: flex; }
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 3px);
 }
-.sky-lcd > * { position: relative; z-index: 1; }
+.lcd > * { position: relative; z-index: 1; }
 .lcd-bar, .lcd-icons { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; font-size: 11px; line-height: 14px; }
 .lcd-bar .ant { letter-spacing: -0.5px; }
 .batt { flex: none; position: relative; display: inline-flex; gap: 1px; padding: 1px; border: 1px solid currentColor; border-radius: 2px; }
@@ -245,26 +244,6 @@ body.editing .item-ctrl { display: flex; }
 .bk-keys { flex: 1; display: flex; align-items: center; justify-content: center; gap: 26px; width: 100%; }
 .sk { display: grid; place-items: center; width: 52px; height: 26px; border-radius: 13px; font-size: 12px; color: color-mix(in oklch, var(--a), #000 45%); }
 .bk-heart { flex: none; display: block; width: 70px; height: 62px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15)); }
-
-/* ---------- 문답 창 ---------- */
-.qa-win { flex: none; width: 470px; }
-.qa-body { padding: 12px 14px 14px; background: linear-gradient(180deg, #fff, var(--a-soft)); }
-.qa-head { margin-bottom: 8px; font-size: 14px; font-weight: bold; text-align: center; color: var(--a-deep); }
-.qa-list { margin: 0; padding: 0; list-style: none; }
-.qa-row {
-  position: relative;
-  padding: 7px 10px 8px;
-  border-bottom: 1px dashed var(--line);
-  background: #fff;
-}
-.qa-row:first-child { border-radius: 6px 6px 0 0; }
-.qa-row:last-child { border-bottom: 0; border-radius: 0 0 6px 6px; }
-.qa-q, .qa-a { display: flex; gap: 6px; line-height: 1.5; }
-.qa-q { font-weight: bold; color: var(--ink); }
-.qa-a { color: var(--ink-soft); }
-.qa-q b, .qa-a b { flex: none; width: 18px; color: var(--a-deep); }
-.qa-a b { color: var(--b-deep); }
-.qa-q [data-f], .qa-a [data-f] { flex: 1; min-width: 20px; white-space: pre-wrap; word-break: break-word; }
 
 /* =========================================================
    슬라이드폰 — 같은 폭의 둥근 사각형 두 장.
@@ -399,8 +378,8 @@ body.editing .item-ctrl { display: flex; }
 .kp small { display: flex; flex-direction: column; font-size: 8px; line-height: 1.05; text-align: left; color: color-mix(in oklch, var(--a), #000 42%); }
 
 /* ---------- 메신저 창 ---------- */
-.msg-win { flex: none; width: 520px; }
-.msg-body { display: flex; gap: 10px; padding: 8px; background: linear-gradient(180deg, var(--a-soft), #fff); }
+.msg-win { flex: 1; min-width: 0; }
+.msg-body { display: flex; padding: 8px; background: linear-gradient(180deg, var(--a-soft), #fff); }
 .msg-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .msg-to { padding: 4px 8px; font-size: 11px; color: var(--ink-soft); }
 .msg-log { display: flex; flex-direction: column; gap: 9px; min-height: 300px; padding: 10px 12px; }
@@ -414,10 +393,6 @@ body.editing .item-ctrl { display: flex; }
 .msg-input { display: flex; gap: 6px; }
 .msg-draft { flex: 1; min-height: 46px; padding: 5px 8px; color: var(--ink-soft); }
 .msg-send { width: 64px; align-self: stretch; font-weight: bold; }
-.msg-side { flex: none; width: 118px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-.buddy { margin: 0; text-align: center; }
-.buddy-pic { width: 118px; height: 118px; border-radius: 4px; background-color: #fff; box-shadow: 0 0 0 1px var(--line), 0 0 0 4px #fff, 0 0 0 5px var(--a-soft), 0 4px 10px var(--glow); }
-.buddy figcaption { margin-top: 8px; font-size: 11px; color: var(--ink); }
 
 /* 제목줄 버튼 모양 (장식용) */
 .ph-stage .title-btns span.tbtn { display: inline-grid; place-items: center; color: var(--ink); }
@@ -467,3 +442,25 @@ body.editing .item-ctrl { display: flex; }
 .st-del { top: -14px; right: -14px; cursor: pointer; background: #d0607e; }
 .st-handle { right: -14px; bottom: -14px; cursor: nwse-resize; touch-action: none; }
 .ph-stage.exporting .st-ui, .ph-stage.exporting .st::before { display: none !important; }
+
+/* =========================================================
+   갤러리 — 폰 왼쪽, 페어 그림 칸 (＋ 그림으로 추가 · 최대 4칸)
+   3칸 이상이면 칸이 작아져서 높이가 크게 늘지 않아요
+   ========================================================= */
+.gal-win { flex: none; width: 168px; }
+.gal-body { padding: 10px 10px 8px; background: linear-gradient(180deg, #fff, var(--a-soft)); }
+.gal-list { display: flex; flex-direction: column; gap: 12px; }
+.gal-item { position: relative; margin: 0; text-align: center; }
+.gal-shot { width: 146px; height: 170px; margin: 0 auto; }
+.gal-list[data-n="3"] .gal-shot, .gal-list[data-n="4"] .gal-shot { height: 120px; }
+.gal-item figcaption {
+  margin-top: 6px;
+  min-height: 1.4em;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gal-ctrl { top: -6px; right: -4px; }
+.gal-foot { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 11px; text-align: center; color: var(--a-deep); white-space: nowrap; overflow: hidden; }

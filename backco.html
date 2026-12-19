@@ -15,7 +15,9 @@
   <div class="top-bar">
     <nav class="ver-nav" aria-label="버전"><a class="btn on" aria-current="page" href="backco.html">💗 백코폰</a><a class="btn" href="slide.html">📱 슬라이드폰</a></nav>
     <button class="btn" id="colorBtn" type="button">🎨 색</button>
-    <button class="btn" id="qaAddBtn" type="button">＋ 문답 <small>(최대 10개)</small></button>
+    <button class="btn" id="addMeBtn" type="button">＋ 내 말</button>
+    <button class="btn" id="addYouBtn" type="button">＋ 상대 말</button>
+    <button class="btn" id="galAddBtn" type="button">＋ 그림</button>
     <button class="btn" id="stickerBtn" type="button">＋ 스티커</button>
     <button class="btn" id="pngBtn" type="button">📷 PNG로 저장</button>
     <span class="bar-hint">글자는 클릭해서 수정 · 사진·스티커는 끌어서 이동, 휠/두 손가락으로 확대 · 스티커 모서리 ◢로 크기·회전</span>
@@ -23,6 +25,18 @@
 
   <div class="ph-wrap" id="phWrap">
     <div class="ph-stage" id="capture">
+      <!-- 갤러리: 페어 그림 칸 (＋ 그림으로 추가, 최대 4칸) -->
+      <section class="window gal-win">
+        <div class="titlebar">
+          <span class="title-icon">✿</span>
+          <span class="title-text" data-key="galTitle" contenteditable="true" spellcheck="false">갤러리</span>
+        </div>
+        <div class="gal-body">
+          <div class="gal-list" id="galList"></div>
+          <div class="gal-foot" data-key="galFoot" contenteditable="true" spellcheck="false">♡ pair ♡</div>
+        </div>
+      </section>
+
       <!-- 백코폰: 펄 몸체 + 젤리 케이스 -->
       <div class="bk">
         <span class="bk-groove l" aria-hidden="true"></span>
@@ -30,8 +44,8 @@
         <div class="bk-face">
           <span class="spk" aria-hidden="true"></span>
           <div class="bk-brand" data-key="brand" contenteditable="true" spellcheck="false">⊹ Lovely ⊹</div>
-          <div class="bk-lcd sky-lcd lcd-dots">
-            <div class="lcd-bar"><span class="ant" data-key="ant" contenteditable="true" spellcheck="false">▂▄▆ ☀31°</span><span data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="bk-lcd lcd lcd-dots">
+            <div class="lcd-bar"><span class="ant" data-key="ant" contenteditable="true" spellcheck="false">▂▄▆ ♡</span><span data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
             <div class="shot bk-shot">
               <div class="bk-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
               <span class="stamp" data-key="stamp" contenteditable="true" spellcheck="false">'10 07 23</span>
@@ -53,18 +67,26 @@
         </div>
       </div>
 
-      <!-- 문답 창 -->
-      <section class="window qa-win">
+      <!-- 메신저 창 -->
+      <section class="window msg-win">
         <div class="titlebar">
-          <span class="title-icon">♡</span>
-          <span class="title-text" data-key="qaTitle" contenteditable="true" spellcheck="false">자기소개 문답.txt</span>
+          <span class="title-icon">✉</span>
+          <span class="title-text" data-key="msgTitle" contenteditable="true" spellcheck="false">☆너☆ 님과 대화 - 메신저</span>
           <div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">×</span></div>
         </div>
-        <div class="qa-body">
-          <div class="qa-head" data-key="qaHead" contenteditable="true" spellcheck="false">♡ 나를 소개하는 문답 ♡</div>
-          <ol class="qa-list" id="qaList"></ol>
+        <div class="menubar"><span data-key="mm1" contenteditable="true" spellcheck="false">파일(<u>F</u>)</span><span data-key="mm2" contenteditable="true" spellcheck="false">편집(<u>E</u>)</span><span data-key="mm3" contenteditable="true" spellcheck="false">대화(<u>C</u>)</span><span data-key="mm4" contenteditable="true" spellcheck="false">도움말(<u>H</u>)</span></div>
+        <div class="msg-body">
+          <div class="msg-main">
+            <div class="field msg-to" data-key="msgTo" contenteditable="true" spellcheck="false">대화 상대 : ☆너☆ &lt;friend@dream.page&gt;</div>
+            <div class="field msg-log" id="chatLog"></div>
+            <div class="msg-tools" aria-hidden="true"><span>가</span><span>☺</span><span>♪</span><span>✉</span><span>✿</span><span>⋯</span></div>
+            <div class="msg-input">
+              <div class="field msg-draft" data-key="draft" contenteditable="true" spellcheck="false">말 걸어 주세요 ♡</div>
+              <span class="btn msg-send" data-key="send" contenteditable="true" spellcheck="false">보내기</span>
+            </div>
+          </div>
         </div>
-        <div class="statusbar"><span class="sb-cell grow"><span class="sb-icon">✦</span> <span data-key="qaStatus" contenteditable="true" spellcheck="false">답장은 멘션으로 ♡</span></span><span class="sb-cell" data-key="qaSince" contenteditable="true" spellcheck="false">since 2026</span></div>
+        <div class="statusbar"><span class="sb-cell grow"><span class="sb-icon">✦</span> <span data-key="msgStatus" contenteditable="true" spellcheck="false">마지막 메시지 받은 시각 : 오후 12:34</span></span><span class="sb-cell" data-key="msgOnline" contenteditable="true" spellcheck="false">● 온라인</span></div>
       </section>
     </div>
   </div>
@@ -125,12 +147,19 @@
     </div>
   </section>
 
-  <template id="qaTpl">
-    <li class="qa-row">
-      <div class="qa-q"><b>Q.</b><span data-f="q" spellcheck="false"></span></div>
-      <div class="qa-a"><b>A.</b><span data-f="a" spellcheck="false"></span></div>
-      <span class="item-ctrl row-ctrl"><button type="button" data-act="prev" title="위로">▲</button><button type="button" data-act="next" title="아래로">▼</button><button type="button" data-act="del" title="삭제">✕</button></span>
-    </li>
+  <template id="galTpl">
+    <figure class="gal-item">
+      <div class="shot gal-shot"><div class="gal-pic zf empty-pattern" title="그림 넣기"><img alt="" /><span class="zf-empty"><span>♡ 그림 넣기</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="그림 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div></div>
+      <figcaption data-f="cap" spellcheck="false"></figcaption>
+      <span class="item-ctrl row-ctrl gal-ctrl"><button type="button" data-act="prev" title="위로">▲</button><button type="button" data-act="next" title="아래로">▼</button><button type="button" data-act="del" title="삭제">✕</button></span>
+    </figure>
+  </template>
+  <template id="chatTpl">
+    <div class="msg">
+      <div class="msg-who"><span class="who-name" spellcheck="false"></span> <span class="who-say" spellcheck="false"></span></div>
+      <div class="msg-t" data-f="t" spellcheck="false"></div>
+      <span class="item-ctrl row-ctrl msg-ctrl"><button type="button" data-act="prev" title="위로">▲</button><button type="button" data-act="next" title="아래로">▼</button><button type="button" data-act="swap" title="말한 사람 바꾸기">⇄</button><button type="button" data-act="del" title="삭제">✕</button></span>
+    </div>
   </template>
 
   <input type="file" id="imgInput" accept="image/*" hidden />

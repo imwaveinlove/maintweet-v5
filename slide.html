@@ -17,6 +17,7 @@
     <button class="btn" id="colorBtn" type="button">🎨 색</button>
     <button class="btn" id="addMeBtn" type="button">＋ 내 말</button>
     <button class="btn" id="addYouBtn" type="button">＋ 상대 말</button>
+    <button class="btn" id="galAddBtn" type="button">＋ 그림</button>
     <button class="btn" id="stickerBtn" type="button">＋ 스티커</button>
     <button class="btn" id="pngBtn" type="button">📷 PNG로 저장</button>
     <span class="bar-hint">글자는 클릭해서 수정 · 사진·스티커는 끌어서 이동, 휠/두 손가락으로 확대 · 스티커 모서리 ◢로 크기·회전</span>
@@ -24,13 +25,25 @@
 
   <div class="ph-wrap" id="phWrap">
     <div class="ph-stage" id="capture">
+      <!-- 갤러리: 페어 그림 칸 (＋ 그림으로 추가, 최대 4칸) -->
+      <section class="window gal-win">
+        <div class="titlebar">
+          <span class="title-icon">✿</span>
+          <span class="title-text" data-key="galTitle" contenteditable="true" spellcheck="false">갤러리</span>
+        </div>
+        <div class="gal-body">
+          <div class="gal-list" id="galList"></div>
+          <div class="gal-foot" data-key="galFoot" contenteditable="true" spellcheck="false">♡ pair ♡</div>
+        </div>
+      </section>
+
       <!-- 슬라이드폰: 펄 슬라이더 + 젤리 본체 -->
       <div class="sl">
         <div class="sl-top">
           <span class="spk" aria-hidden="true"></span>
           <div class="sl-cap" data-key="cap" contenteditable="true" spellcheck="false">Digital Camera</div>
           <div class="sl-bezel">
-            <div class="sl-lcd sky-lcd lcd-dots">
+            <div class="sl-lcd lcd lcd-dots">
               <div class="lcd-icons"><span data-key="icTop" contenteditable="true" spellcheck="false">◙ ✉ ☏ ♫</span><span class="tm" data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
               <div class="shot sl-shot">
                 <div class="sl-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
@@ -71,10 +84,6 @@
               <div class="field msg-draft" data-key="draft" contenteditable="true" spellcheck="false">말 걸어 주세요 ♡</div>
               <span class="btn msg-send" data-key="send" contenteditable="true" spellcheck="false">보내기</span>
             </div>
-          </div>
-          <div class="msg-side">
-            <figure class="buddy"><div class="buddy-pic zf empty-pattern" data-img="you" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>♡ 상대</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div><figcaption data-key="youCap" contenteditable="true" spellcheck="false">☆너☆</figcaption></figure>
-            <figure class="buddy"><div class="buddy-pic zf empty-pattern" data-img="me" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>♡ 나</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div><figcaption data-key="meCap" contenteditable="true" spellcheck="false">★나★</figcaption></figure>
           </div>
         </div>
         <div class="statusbar"><span class="sb-cell grow"><span class="sb-icon">✦</span> <span data-key="msgStatus" contenteditable="true" spellcheck="false">마지막 메시지 받은 시각 : 오후 12:34</span></span><span class="sb-cell" data-key="msgOnline" contenteditable="true" spellcheck="false">● 온라인</span></div>
@@ -138,6 +147,13 @@
     </div>
   </section>
 
+  <template id="galTpl">
+    <figure class="gal-item">
+      <div class="shot gal-shot"><div class="gal-pic zf empty-pattern" title="그림 넣기"><img alt="" /><span class="zf-empty"><span>♡ 그림 넣기</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="그림 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div></div>
+      <figcaption data-f="cap" spellcheck="false"></figcaption>
+      <span class="item-ctrl row-ctrl gal-ctrl"><button type="button" data-act="prev" title="위로">▲</button><button type="button" data-act="next" title="아래로">▼</button><button type="button" data-act="del" title="삭제">✕</button></span>
+    </figure>
+  </template>
   <template id="chatTpl">
     <div class="msg">
       <div class="msg-who"><span class="who-name" spellcheck="false"></span> <span class="who-say" spellcheck="false"></span></div>

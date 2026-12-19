@@ -1,12 +1,11 @@
 /* 폰 버전 (백코폰 · 슬라이드폰) — 배경/색/빈칸 무늬는 maintweet-v4와 같이 쓰고, 글자·사진·스티커는 버전마다 따로 저장
-   백코폰: 왼쪽 폰 + 오른쪽 자기소개 문답 (추가·삭제·순서)
-   슬라이드폰: 왼쪽 폰 + 오른쪽 메신저 대화 (내 말 / 상대 말 추가·삭제·순서·말한 사람 바꾸기) */
+   두 폰 모두: 왼쪽 갤러리(페어 그림) + 가운데 폰 + 오른쪽 메신저 대화 (내 말 / 상대 말 추가·삭제·순서·말한 사람 바꾸기) */
 (() => {
   "use strict";
   const body = document.body;
   const KIND = body.dataset.phone;
   const STORE = "maintweet-v4-" + KIND, MAIN_STORE = "maintweet-v4";
-  const W = 960, MAX_QA = 10, MAX_CHAT = 14;
+  const W = 960, MAX_CHAT = 14;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const state = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
@@ -126,7 +125,10 @@
       const c = document.createElement("canvas");
       c.width = Math.round(im.width * k);
       c.height = Math.round(im.height * k);
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff"; // 투명 배경 그림이 JPG로 바뀌면서 검게 되지 않게 흰 바탕
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(im, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
       done(c.toDataURL("image/jpeg", 0.9));
     };
@@ -230,48 +232,15 @@
 
   $$(".zf[data-img]").forEach((f) => makeZoomFrame(f, f.dataset.img));
 
-  /* ---------- 백코폰: 자기소개 문답 ---------- */
-  if (KIND === "backco") {
-    const qa = (q, a) => ({ id: uid(), q, a });
-    state.qa ||= [
-      qa("부르는 이름은?", "편하게 ○○라고 불러주세요"),
-      qa("주로 하는 얘기는?", "일상 · 잡담 · 덕질 이야기"),
-      qa("좋아하는 것은?", "♡ 여기에 적어주세요"),
-      qa("멘션 · 인용은?", "언제나 환영이에요!"),
-      qa("무언팔은?", "인사 한마디만 남겨주세요"),
-      qa("지뢰(NG)는?", "알티 강요 · 스포일러는 부탁해요"),
-    ];
-    const list = $("#qaList"), tpl = $("#qaTpl"), addBtn = $("#qaAddBtn");
-    const render = () => {
-      list.innerHTML = "";
-      state.qa.forEach((r, i) => {
-        const li = tpl.content.firstElementChild.cloneNode(true);
-        $$("[data-f]", li).forEach((el) => bindText(el, r, el.dataset.f));
-        $('[data-act="prev"]', li).disabled = i === 0;
-        $('[data-act="next"]', li).disabled = i === state.qa.length - 1;
-        $$(".row-ctrl button", li).forEach((b) => b.addEventListener("click", () => {
-          if (b.dataset.act === "del") state.qa.splice(state.qa.indexOf(r), 1);
-          else moveItem(state.qa, r, b.dataset.act === "prev" ? -1 : 1);
-          save(); render();
-        }));
-        list.appendChild(li);
-      });
-      addBtn.disabled = state.qa.length >= MAX_QA;
-    };
-    addBtn.addEventListener("click", () => {
-      if (state.qa.length >= MAX_QA) return toast(`문답은 최대 ${MAX_QA}개까지예요`);
-      state.qa.push(qa("질문을 적어주세요", "답을 적어주세요"));
-      save(); render();
-    });
-    render();
-  }
-
-  /* ---------- 슬라이드폰: 키패드 + 메신저 대화 ---------- */
+  /* ---------- 슬라이드폰: 키패드 ---------- */
   if (KIND === "slide") {
     const KEYS = [["1", "ㄱ"], ["2", "ㄴ", "ABC"], ["3", "ㅏㅓ", "DEF"], ["4", "ㄹ", "GHI"], ["5", "ㅁ", "JKL"], ["6", "ㅗㅜ", "MNO"],
       ["7", "ㅅ", "PQRS"], ["8", "ㅇ", "TUV"], ["9", "ㅣ", "WXYZ"], ["*", "획추가"], ["0", "ㅡ"], ["#", "쌍자음"]];
     $("#keypad").innerHTML = KEYS.map(([n, k, e]) => `<span class="kp"><b>${n}</b><small><span>${k}</span>${e ? `<span>${e}</span>` : ""}</small></span>`).join("");
+  }
 
+  /* ---------- 메신저 대화 (두 폰 공통) ---------- */
+  {
     const msg = (who, t) => ({ id: uid(), who, t });
     state.names ||= { me: "★나★", you: "☆너☆", say: "님의 말 :" };
     state.chat ||= [
@@ -330,6 +299,46 @@
     };
     $("#addMeBtn").addEventListener("click", () => add("me"));
     $("#addYouBtn").addEventListener("click", () => add("you"));
+    render();
+  }
+
+
+  /* ---------- 갤러리: 페어 그림 칸 (두 폰 공통, 최대 4칸) ----------
+     칸마다 그림은 state.imgs["g_" + id], 확대·이동은 state.views["g_" + id] */
+  {
+    const MAX_GAL = 4;
+    const item = (cap) => ({ id: uid(), cap });
+    state.gallery ||= [item("♡ 나"), item("♡ 너")];
+    const list = $("#galList"), tpl = $("#galTpl"), addBtn = $("#galAddBtn");
+    const dropImg = (key) => { Reflect.deleteProperty(state.imgs, key); Reflect.deleteProperty(state.views, key); };
+    const render = () => {
+      list.innerHTML = "";
+      list.dataset.n = state.gallery.length;
+      state.gallery.forEach((g, i) => {
+        const el = tpl.content.firstElementChild.cloneNode(true);
+        const frame = $(".zf", el);
+        frame.dataset.img = "g_" + g.id;
+        makeZoomFrame(frame, "g_" + g.id);
+        bindText($("[data-f]", el), g, "cap");
+        $('[data-act="prev"]', el).disabled = i === 0;
+        $('[data-act="next"]', el).disabled = i === state.gallery.length - 1;
+        $('[data-act="del"]', el).disabled = state.gallery.length <= 1;
+        $$(".row-ctrl button", el).forEach((b) => b.addEventListener("click", () => {
+          if (b.dataset.act === "del") {
+            state.gallery.splice(state.gallery.indexOf(g), 1);
+            dropImg("g_" + g.id);
+          } else moveItem(state.gallery, g, b.dataset.act === "prev" ? -1 : 1);
+          save(); render();
+        }));
+        list.appendChild(el);
+      });
+      addBtn.disabled = state.gallery.length >= MAX_GAL;
+    };
+    addBtn.addEventListener("click", () => {
+      if (state.gallery.length >= MAX_GAL) return toast(`갤러리는 최대 ${MAX_GAL}칸까지예요`);
+      state.gallery.push(item("♡ 그림 설명"));
+      save(); render();
+    });
     render();
   }
 
