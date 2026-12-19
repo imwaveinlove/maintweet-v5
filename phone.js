@@ -1,4 +1,4 @@
-/* 폰 버전 (백코폰 · 슬라이드폰) — 배경/색/빈칸 무늬는 다른 버전과 같이 쓰고, 글자·사진은 버전마다 따로 저장
+/* 폰 버전 (백코폰 · 슬라이드폰) — 배경/색/빈칸 무늬는 maintweet-v4와 같이 쓰고, 글자·사진·스티커는 버전마다 따로 저장
    백코폰: 왼쪽 폰 + 오른쪽 자기소개 문답 (추가·삭제·순서)
    슬라이드폰: 왼쪽 폰 + 오른쪽 메신저 대화 (내 말 / 상대 말 추가·삭제·순서·말한 사람 바꾸기) */
 (() => {
@@ -10,7 +10,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const state = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
-  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { toast("저장 공간이 부족해요 ☁︎"); } };
+  const save = (quiet) => { try { localStorage.setItem(STORE, JSON.stringify(state)); return true; } catch { if (!quiet) toast("저장 공간이 부족해요 ☁︎"); return false; } };
   const toastEl = $("#toast");
   let tt;
   function toast(m) { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 2000); }
@@ -346,6 +346,200 @@
   window.addEventListener("resize", fit);
   new ResizeObserver(fit).observe(stage);
 
+
+  /* ---------- 스티커: 사진을 캔버스 어디든 붙여서 꾸미기 ----------
+     저장값 {id, src, x, y, w, r} — x, y는 캔버스(960 기준) 안의 가운데 좌표, w는 너비(px), r은 회전(도)
+     끌어서 이동 · 휠(Shift+휠은 회전) / 두 손가락으로 확대·회전 · 모서리 ◢로 크기·회전 · ✕로 삭제 */
+  const MAX_ST = 20, ST_MIN = 24, ST_MAX = 900;
+  state.stickers ||= [];
+  const stLayer = document.createElement("div");
+  stLayer.className = "stickers";
+  stage.appendChild(stLayer);
+  const stInput = $("#stickerInput");
+  let selSt = null;
+  const stageScale = () => stage.getBoundingClientRect().width / W || 1;
+  const toStage = (cx, cy) => { const r = stage.getBoundingClientRect(), k = stageScale(); return { x: (cx - r.left) / k, y: (cy - r.top) / k }; };
+  const clampSt = (d) => {
+    d.w = Math.min(ST_MAX, Math.max(ST_MIN, d.w));
+    d.x = Math.min(W, Math.max(0, d.x));
+    d.y = Math.min(stage.offsetHeight, Math.max(0, d.y));
+    d.r = ((d.r % 360) + 540) % 360 - 180;
+  };
+  const placeSt = (el, d) => {
+    el.style.left = d.x + "px";
+    el.style.top = d.y + "px";
+    el.style.width = d.w + "px";
+    el.style.transform = `translate(-50%, -50%) rotate(${d.r}deg)`;
+  };
+  const selectSt = (el) => {
+    if (selSt && selSt !== el) selSt.classList.remove("sel");
+    selSt = el;
+    if (el) el.classList.add("sel");
+  };
+  const bringFront = (el, d) => {
+    const i = state.stickers.indexOf(d);
+    if (i > -1 && i < state.stickers.length - 1) { state.stickers.splice(i, 1); state.stickers.push(d); stLayer.appendChild(el); }
+  };
+  const removeSt = (el, d) => {
+    state.stickers.splice(state.stickers.indexOf(d), 1);
+    el.remove();
+    if (selSt === el) selSt = null;
+    save();
+    syncStBtn();
+  };
+  const syncStBtn = () => { $("#stickerBtn").disabled = state.stickers.length >= MAX_ST; };
+
+  function makeSticker(d) {
+    const el = document.createElement("div");
+    el.className = "st";
+    el.tabIndex = 0;
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", "스티커 (방향키 이동 · +/- 크기 · [ ] 회전 · Delete 삭제)");
+    el.innerHTML = '<img alt="" /><span class="st-ui"><button class="st-del" type="button" title="스티커 삭제">✕</button><span class="st-handle" title="끌어서 크기·회전">◢</span></span>';
+    $("img", el).src = d.src;
+    placeSt(el, d);
+
+    const pts = new Map();
+    let mode = null, start = null, moved = false;
+    const begin = () => {
+      const p = [...pts.values()];
+      if (mode === "handle") {
+        const c = el.getBoundingClientRect();
+        const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+        start = { cx, cy, d0: Math.hypot(p[0].x - cx, p[0].y - cy) || 1, a0: Math.atan2(p[0].y - cy, p[0].x - cx), w: d.w, r: d.r };
+      } else if (p.length >= 2) {
+        mode = "pinch";
+        start = { d0: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, a0: Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x), m0: { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 }, w: d.w, r: d.r, x: d.x, y: d.y };
+      } else {
+        mode = "move";
+        start = { px: p[0].x, py: p[0].y, x: d.x, y: d.y };
+      }
+    };
+    const down = (e, asHandle) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      selectSt(el);
+      bringFront(el, d);
+      el.focus({ preventScroll: true });
+      el.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (asHandle) mode = "handle";
+      else if (mode === "handle") return;
+      begin();
+      el.classList.add("dragging");
+    };
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".st-del")) return;
+      down(e, !!e.target.closest(".st-handle"));
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const p = [...pts.values()], k = stageScale();
+      moved = true;
+      if (mode === "handle") {
+        d.w = start.w * (Math.hypot(p[0].x - start.cx, p[0].y - start.cy) / start.d0);
+        d.r = start.r + ((Math.atan2(p[0].y - start.cy, p[0].x - start.cx) - start.a0) * 180) / Math.PI;
+      } else if (mode === "pinch" && p.length >= 2) {
+        const m = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
+        d.w = start.w * (Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / start.d0);
+        d.r = start.r + ((Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x) - start.a0) * 180) / Math.PI;
+        d.x = start.x + (m.x - start.m0.x) / k;
+        d.y = start.y + (m.y - start.m0.y) / k;
+      } else if (mode === "move") {
+        d.x = start.x + (p[0].x - start.px) / k;
+        d.y = start.y + (p[0].y - start.py) / k;
+      }
+      clampSt(d);
+      placeSt(el, d);
+    });
+    const up = (e) => {
+      if (!pts.delete(e.pointerId)) return;
+      if (pts.size) { if (mode === "pinch") mode = null; begin(); return; }
+      el.classList.remove("dragging");
+      mode = null;
+      if (moved) save();
+      moved = false;
+    };
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      selectSt(el);
+      if (e.shiftKey) d.r += (e.deltaY || e.deltaX) > 0 ? 5 : -5;
+      else d.w *= Math.exp(-e.deltaY * 0.0015);
+      clampSt(d); placeSt(el, d); save();
+    }, { passive: false });
+    el.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 20 : 4;
+      const acts = {
+        ArrowLeft: () => { d.x -= step; }, ArrowRight: () => { d.x += step; },
+        ArrowUp: () => { d.y -= step; }, ArrowDown: () => { d.y += step; },
+        "+": () => { d.w *= 1.08; }, "=": () => { d.w *= 1.08; }, "-": () => { d.w /= 1.08; },
+        "[": () => { d.r -= 5; }, "]": () => { d.r += 5; },
+      };
+      if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSt(el, d); return; }
+      if (e.key === "Escape") { selectSt(null); el.blur(); return; }
+      if (!acts[e.key]) return;
+      e.preventDefault();
+      acts[e.key]();
+      clampSt(d); placeSt(el, d); save();
+    });
+    el.addEventListener("focus", () => selectSt(el));
+    $(".st-del", el).addEventListener("click", (e) => { e.stopPropagation(); removeSt(el, d); });
+    stLayer.appendChild(el);
+    return el;
+  }
+  // 투명 배경을 살리려고 PNG/WebP로, 긴 쪽 640px로 줄여서 저장 (JPG 사진은 JPG 그대로)
+  function shrinkSticker(file) {
+    return new Promise((res) => {
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 640 / Math.max(im.width, im.height));
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.width * k));
+        c.height = Math.max(1, Math.round(im.height * k));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        let src;
+        if (file.type === "image/jpeg") src = c.toDataURL("image/jpeg", 0.9);
+        else { src = c.toDataURL("image/webp", 0.92); if (!src.startsWith("data:image/webp")) src = c.toDataURL("image/png"); }
+        res({ src, ratio: c.height / c.width });
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); res(null); };
+      im.src = url;
+    });
+  }
+  $("#stickerBtn").addEventListener("click", () => {
+    if (state.stickers.length >= MAX_ST) return toast(`스티커는 최대 ${MAX_ST}개까지예요`);
+    stInput.click();
+  });
+  stInput.addEventListener("change", async () => {
+    const files = [...(stInput.files || [])];
+    stInput.value = "";
+    let added = 0, el = null;
+    for (const f of files) {
+      if (state.stickers.length >= MAX_ST) { toast(`스티커는 최대 ${MAX_ST}개까지예요`); break; }
+      const r = await shrinkSticker(f);
+      if (!r) { toast("이 사진은 열 수 없어요 ☁︎"); continue; }
+      const n = state.stickers.length;
+      const d = { id: uid(), src: r.src, x: W / 2 + (n % 5) * 24 - 48, y: stage.offsetHeight / 2 + (n % 5) * 24 - 48, w: r.ratio > 1 ? 150 / r.ratio : 150, r: 0 };
+      clampSt(d);
+      state.stickers.push(d);
+      if (!save(true)) { state.stickers.pop(); toast("저장 공간이 부족해서 스티커를 더 넣을 수 없어요. 다른 스티커를 지워 주세요"); break; }
+      el = makeSticker(d);
+      added++;
+    }
+    if (el) { selectSt(el); toast("끌어서 이동 · 휠이나 두 손가락으로 확대 · 모서리 ◢로 크기·회전"); }
+    syncStBtn();
+  });
+  // 스티커 밖을 누르면 선택 해제
+  document.addEventListener("pointerdown", (e) => { if (selSt && !e.target.closest(".st")) selectSt(null); });
+  state.stickers.forEach(makeSticker);
+  syncStBtn();
+
   delete state.editing;
   setEditing(true);
   save();
@@ -357,6 +551,7 @@
   $("#pngBtn").addEventListener("click", async () => {
     const wasEditing = body.classList.contains("editing");
     document.activeElement?.blur();
+    selectSt(null);
     if (wasEditing) body.classList.remove("editing");
     stage.classList.add("exporting");
     toast("PNG 만드는 중 . . .");
@@ -367,7 +562,7 @@
         width: W,
         height: stage.offsetHeight,
         style: { margin: "0", transform: "none" },
-        filter: (n) => !(n.tagName === "IMG" && !n.getAttribute("src")) && n.tagName !== "INPUT" && !(n.classList && (n.classList.contains("zf-tools") || n.classList.contains("item-ctrl"))),
+        filter: (n) => !(n.tagName === "IMG" && !n.getAttribute("src")) && n.tagName !== "INPUT" && !(n.classList && (n.classList.contains("zf-tools") || n.classList.contains("item-ctrl") || n.classList.contains("st-ui"))),
       };
       await htmlToImage.toPng(stage, opts).catch(() => {});
       const url = await htmlToImage.toPng(stage, opts);

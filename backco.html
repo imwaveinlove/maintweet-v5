@@ -13,36 +13,43 @@
   <div class="sky" aria-hidden="true"></div>
 
   <div class="top-bar">
-    <nav class="ver-nav" aria-label="버전"><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/index.html">📄 페이지</a><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/mp3.html">💿 MP3</a><a class="btn on" aria-current="page" href="backco.html">💗 백코폰</a><a class="btn" href="slide.html">📱 슬라이드폰</a></nav>
+    <nav class="ver-nav" aria-label="버전"><a class="btn on" aria-current="page" href="backco.html">💗 백코폰</a><a class="btn" href="slide.html">📱 슬라이드폰</a></nav>
     <button class="btn" id="colorBtn" type="button">🎨 색</button>
     <button class="btn" id="qaAddBtn" type="button">＋ 문답 <small>(최대 10개)</small></button>
-    <button class="btn" id="pngBtn" type="button">📷 PNG</button>
-    <span class="bar-hint">글자는 클릭해서 수정 · 사진은 휠/드래그/두 손가락으로 확대·이동</span>
+    <button class="btn" id="stickerBtn" type="button">＋ 스티커</button>
+    <button class="btn" id="pngBtn" type="button">📷 PNG로 저장</button>
+    <span class="bar-hint">글자는 클릭해서 수정 · 사진·스티커는 끌어서 이동, 휠/두 손가락으로 확대 · 스티커 모서리 ◢로 크기·회전</span>
   </div>
 
   <div class="ph-wrap" id="phWrap">
     <div class="ph-stage" id="capture">
-      <!-- 백코폰 -->
+      <!-- 백코폰: 펄 몸체 + 젤리 케이스 -->
       <div class="bk">
-        <span class="bk-wing" aria-hidden="true"></span>
-        <span class="bk-side" aria-hidden="true"></span>
+        <span class="bk-groove l" aria-hidden="true"></span>
+        <span class="bk-groove r" aria-hidden="true"></span>
         <div class="bk-face">
-          <div class="bk-panel">
-            <div class="bk-brand" data-key="brand" contenteditable="true" spellcheck="false">⊹ Lovely ⊹</div>
-            <div class="bk-lcd lcd-dots">
-              <div class="lcd-bar"><span class="ant" data-key="ant" contenteditable="true" spellcheck="false">▂▄▆ ♡</span><span data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <span class="spk" aria-hidden="true"></span>
+          <div class="bk-brand" data-key="brand" contenteditable="true" spellcheck="false">⊹ Lovely ⊹</div>
+          <div class="bk-lcd sky-lcd lcd-dots">
+            <div class="lcd-bar"><span class="ant" data-key="ant" contenteditable="true" spellcheck="false">▂▄▆ ☀31°</span><span data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="shot bk-shot">
               <div class="bk-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
-              <div class="bk-name" data-key="name" contenteditable="true" spellcheck="false">닉네임 ☆彡</div>
-              <div class="bk-id" data-key="handle" contenteditable="true" spellcheck="false">@your_id</div>
-              <div class="bk-msg" data-key="msg" contenteditable="true" spellcheck="false">♡ 오늘의 기분 : 맑음 ☀︎</div>
+              <span class="stamp" data-key="stamp" contenteditable="true" spellcheck="false">'10 07 23</span>
             </div>
+            <div class="bk-name" data-key="name" contenteditable="true" spellcheck="false">닉네임 ☆彡</div>
+            <div class="bk-id" data-key="handle" contenteditable="true" spellcheck="false">@your_id</div>
+            <div class="bk-msg" data-key="msg" contenteditable="true" spellcheck="false">♡ 오늘의 기분 : 맑음 ☀︎</div>
           </div>
-          <svg class="bk-heart" viewBox="-1.25 -1.2 2.5 2.25" aria-hidden="true">
+          <div class="bk-keys">
+            <span class="sk" data-key="kL" contenteditable="true" spellcheck="false">☎</span>
+            <svg class="bk-heart" viewBox="-1.25 -1.2 2.5 2.25" aria-hidden="true">
             <defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cfd3da"/><stop offset="0.55" stop-color="#9aa0aa"/><stop offset="1" stop-color="#e9ebef"/></linearGradient></defs>
             <path d="M0 0.78C-0.14 0.64-1 0.2-1-0.3C-1-0.72-0.64-0.96-0.31-0.93C-0.13-0.91-0.04-0.8 0-0.66C0.04-0.8 0.13-0.91 0.31-0.93C0.64-0.96 1-0.72 1-0.3C1 0.2 0.14 0.64 0 0.78Z" transform="scale(1.2)" style="fill: var(--a)"/>
             <path d="M0 0.78C-0.14 0.64-1 0.2-1-0.3C-1-0.72-0.64-0.96-0.31-0.93C-0.13-0.91-0.04-0.8 0-0.66C0.04-0.8 0.13-0.91 0.31-0.93C0.64-0.96 1-0.72 1-0.3C1 0.2 0.14 0.64 0 0.78Z" transform="scale(1.2)" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.04"/>
             <path d="M0 0.78C-0.14 0.64-1 0.2-1-0.3C-1-0.72-0.64-0.96-0.31-0.93C-0.13-0.91-0.04-0.8 0-0.66C0.04-0.8 0.13-0.91 0.31-0.93C0.64-0.96 1-0.72 1-0.3C1 0.2 0.14 0.64 0 0.78Z" transform="translate(0 0.02) scale(0.78)" fill="url(#silver)" stroke="rgba(0,0,0,0.18)" stroke-width="0.03"/>
           </svg>
+            <span class="sk" data-key="kR" contenteditable="true" spellcheck="false">✉</span>
+          </div>
         </div>
       </div>
 
@@ -127,6 +134,7 @@
   </template>
 
   <input type="file" id="imgInput" accept="image/*" hidden />
+  <input type="file" id="stickerInput" accept="image/*" multiple hidden />
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/html-to-image.js"></script>

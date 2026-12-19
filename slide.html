@@ -13,27 +13,29 @@
   <div class="sky" aria-hidden="true"></div>
 
   <div class="top-bar">
-    <nav class="ver-nav" aria-label="버전"><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/index.html">📄 페이지</a><a class="btn" href="https://imwaveinlove.github.io/maintweet-v4/mp3.html">💿 MP3</a><a class="btn" href="backco.html">💗 백코폰</a><a class="btn on" aria-current="page" href="slide.html">📱 슬라이드폰</a></nav>
+    <nav class="ver-nav" aria-label="버전"><a class="btn" href="backco.html">💗 백코폰</a><a class="btn on" aria-current="page" href="slide.html">📱 슬라이드폰</a></nav>
     <button class="btn" id="colorBtn" type="button">🎨 색</button>
     <button class="btn" id="addMeBtn" type="button">＋ 내 말</button>
     <button class="btn" id="addYouBtn" type="button">＋ 상대 말</button>
-    <button class="btn" id="pngBtn" type="button">📷 PNG</button>
-    <span class="bar-hint">글자는 클릭해서 수정 · 사진은 휠/드래그/두 손가락으로 확대·이동</span>
+    <button class="btn" id="stickerBtn" type="button">＋ 스티커</button>
+    <button class="btn" id="pngBtn" type="button">📷 PNG로 저장</button>
+    <span class="bar-hint">글자는 클릭해서 수정 · 사진·스티커는 끌어서 이동, 휠/두 손가락으로 확대 · 스티커 모서리 ◢로 크기·회전</span>
   </div>
 
   <div class="ph-wrap" id="phWrap">
     <div class="ph-stage" id="capture">
-      <!-- 슬라이드폰 -->
+      <!-- 슬라이드폰: 펄 슬라이더 + 젤리 본체 -->
       <div class="sl">
         <div class="sl-top">
-          <span class="sl-speaker" aria-hidden="true"></span>
+          <span class="spk" aria-hidden="true"></span>
           <div class="sl-cap" data-key="cap" contenteditable="true" spellcheck="false">Digital Camera</div>
           <div class="sl-bezel">
-            <span class="sl-deco l" aria-hidden="true"><i>✦</i><i class="p">♥</i><i>✧</i><i class="y">✦</i><i class="p">♥</i><i>✧</i><i class="p">♥</i></span>
-            <span class="sl-deco r" aria-hidden="true"><i class="p">♥</i><i>✧</i><i class="y">✦</i><i class="p">♥</i><i>✦</i><i class="y">✧</i><i class="p">♥</i></span>
-            <div class="sl-lcd lcd-dots">
+            <div class="sl-lcd sky-lcd lcd-dots">
               <div class="lcd-icons"><span data-key="icTop" contenteditable="true" spellcheck="false">◙ ✉ ☏ ♫</span><span class="tm" data-key="clock" contenteditable="true" spellcheck="false">12:34</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
-              <div class="sl-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
+              <div class="shot sl-shot">
+                <div class="sl-photo zf empty-pattern" data-img="photo" title="사진 넣기"><img alt="" /><span class="zf-empty"><span>✦ photo</span></span><span class="zf-tools"><button class="zf-btn zf-pick" type="button" title="사진 바꾸기">📷</button><button class="zf-btn zf-reset" type="button" title="원래 크기로">↺</button></span></div>
+                <span class="stamp" data-key="stamp" contenteditable="true" spellcheck="false">'10 07 23</span>
+              </div>
               <div class="lcd-icons"><span data-key="icBottom" contenteditable="true" spellcheck="false">ID ◷ ▦ ✎ ♣</span></div>
             </div>
           </div>
@@ -145,6 +147,7 @@
   </template>
 
   <input type="file" id="imgInput" accept="image/*" hidden />
+  <input type="file" id="stickerInput" accept="image/*" multiple hidden />
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/html-to-image.js"></script>
